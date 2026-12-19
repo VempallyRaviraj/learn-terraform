@@ -1,10 +1,11 @@
 resource "aws_instance" "roboshop" {
-  count = 10
+  #count = 10
+  count = length(var.instances)
   instance_type = var.instance_type
   ami = var.ami_id
   vpc_security_group_ids = [
-    aws_security_group.common.id,
-    aws_security_group.roboshop[count.index].id
+      aws_security_group.common.id,
+      aws_security_group.roboshop[count.index].id
     ]
 
   tags = {
@@ -31,7 +32,7 @@ resource "aws_security_group" "common" {
 
 resource "aws_security_group" "roboshop" {
   name = "${var.project}-${var.environment}-${var.instances[count.index]}"
-  count = 10
+  count = length(var.instances)
   description = "a component security group for the instance of roboshop"
 
    ingress {
